@@ -9,6 +9,7 @@
       "changelog-sections": [
         { "type": "feat", "section": "Features" },
         { "type": "fix", "scope": "deps", "section": "Dependencies" },
+        { "type": "chore", "scope": "deps", "section": "Dependencies" },
         { "type": "fix", "section": "Bug Fixes" },
         { "type": "refactor", "section": "Refactors" },
         { "type": "docs", "section": "Docs" },

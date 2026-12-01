@@ -75,8 +75,11 @@ return type that is no longer produced) needs `!` after the type, or a
 
 Renovate opens dependency PRs on Monday mornings, three days after a release.
 Patches merge on their own when CI is green; minors and majors wait for review.
-Runtime dependency updates are committed as `fix(deps):` and ship as a patch
-release. Dev dependency updates are committed as `chore(deps):` and do not.
+Every dependency update ships as a patch release: runtime dependencies are
+committed as `fix(deps):`, dev dependencies and the toolchain as `chore(deps):`,
+and release-please lists both under "Dependencies". Two kinds of Renovate PR
+change nothing a consumer installs and do not release: GitHub Actions updates
+(`ci(deps):`) and lock file maintenance (`chore(lockfile):`).
 
 ### How 0.1.0 was published
 
