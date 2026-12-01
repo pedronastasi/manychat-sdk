@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.1](https://github.com/pedronastasi/manychat-sdk/compare/manychat-sdk-v0.1.0...manychat-sdk-v0.1.1) (2026-12-01)
+
+
+### Dependencies
+
+* **deps:** update dependency @types/node to v26 ([#9](https://github.com/pedronastasi/manychat-sdk/issues/9)) ([f1b18b5](https://github.com/pedronastasi/manychat-sdk/commit/f1b18b5896d689cbbdb0f2baac21b6c82fba5113))
+* **deps:** update dependency node to v26 ([#10](https://github.com/pedronastasi/manychat-sdk/issues/10)) ([d9333e8](https://github.com/pedronastasi/manychat-sdk/commit/d9333e8d1c94c4536c6369ce1903ccfff342beb3))
+* **deps:** update minor dependencies ([#7](https://github.com/pedronastasi/manychat-sdk/issues/7)) ([98c1bb2](https://github.com/pedronastasi/manychat-sdk/commit/98c1bb25e8bbca3d453beb6b1f349ac47ef13564))
+* **deps:** update patch dependencies ([#6](https://github.com/pedronastasi/manychat-sdk/issues/6)) ([39da540](https://github.com/pedronastasi/manychat-sdk/commit/39da540e3603fbf9198884ffbf0688462edc75d5))
+* **deps:** update pnpm to v12.24.0 ([#8](https://github.com/pedronastasi/manychat-sdk/issues/8)) ([ff8f775](https://github.com/pedronastasi/manychat-sdk/commit/ff8f775904df60bffa8ba34c36a6c5e8b33846ac))
+
 ## 0.1.0 (2026-09-27)
 
 
