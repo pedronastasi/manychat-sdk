@@ -1,0 +1,27 @@
+name: DeepSeek Review
+
+# A code review on every pull request, posted by DeepSeek
+# (deepseek-v4-pro by default):
+# https://github.com/pedronastasi/dev-standards
+# Needs a DEEPSEEK_API_KEY secret in the repository, from
+# https://platform.deepseek.com.
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+
+# A push makes a running review stale; cancel it rather than let two reviews
+# of the same PR post side by side.
+concurrency:
+  group: deepseek-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    uses: pedronastasi/dev-standards/.github/workflows/deepseek-review.yml@a0ab86ddbcd9f6cfa3738b77dca6dc7b8c7c5a16 # main, 2026-12-06, dev-standards#10
+    permissions: { contents: read, pull-requests: write }
+    secrets:
+      deepseek-api-key: ${{ secrets.DEEPSEEK_API_KEY }}
