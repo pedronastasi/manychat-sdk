@@ -1,28 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":semanticCommits"],
-  "timezone": "Etc/UTC",
-  "schedule": ["before 9am on monday"],
-  "prConcurrentLimit": 5,
-  "minimumReleaseAge": "3 days",
+  "extends": ["github>pedronastasi/dev-standards"],
   "lockFileMaintenance": {
-    "enabled": true,
-    "semanticCommitScope": "lockfile",
-    "schedule": ["before 9am on monday"]
+    "semanticCommitScope": "lockfile"
   },
   "packageRules": [
-    {
-      "matchUpdateTypes": ["patch"],
-      "groupName": "patch dependencies",
-      "automerge": true
-    },
-    {
-      "matchUpdateTypes": ["minor"],
-      "groupName": "minor dependencies"
-    },
-    {
-      "matchUpdateTypes": ["major"]
-    },
     {
       "matchDepTypes": ["dependencies"],
       "rangeStrategy": "update-lockfile",
@@ -30,19 +12,8 @@
     },
     {
       "matchManagers": ["github-actions"],
-      "groupName": "github actions",
       "semanticCommitType": "ci",
-      "automerge": false
-    },
-    {
-      "matchDepTypes": ["engines", "packageManager"],
-      "groupName": "toolchain",
-      "automerge": false
-    },
-    {
-      "matchPackageNames": ["typescript"],
-      "allowedVersions": "<7.0.0",
-      "description": "typescript-eslint does not support TS 7 yet (typescript-eslint#10940)"
+      "description": "Action updates change no published code, so they stay out of the changelog."
     }
   ]
 }

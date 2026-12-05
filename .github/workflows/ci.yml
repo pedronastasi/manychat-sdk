@@ -5,71 +5,34 @@ on:
   pull_request:
 
 # A new push to a pull request cancels the run still going for its previous
-# commit. Runs on main always finish: deploys and releases wait for them.
+# commit. Every other run, such as a push to main, gets a group of its own, so
+# it is never queued behind another or cancelled.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  # Typecheck, lint, format, tests with the coverage gate, build, spec metadata,
+  # Renovate config, secrets, Semgrep and CodeQL:
+  # https://github.com/pedronastasi/dev-standards
+  standard:
+    uses: pedronastasi/dev-standards/.github/workflows/node-ci.yml@main
+    permissions: { contents: read, security-events: write }
+    with:
+      node-versions: '[22, 24]'
+      codeql: true
+
+  # The packed tarball: publint --strict and Are The Types Wrong.
+  package:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      # Every Node line the `engines` range admits, oldest first.
-      matrix:
-        node: [22, 24]
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
-        with: { node-version: '${{ matrix.node }}', cache: pnpm }
-
+        with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Format
-        run: pnpm format:check
-
-      # A bad Renovate config fails silently: the bot just stops opening PRs,
-      # which looks exactly like a repository with nothing to update. Run via
-      # npx, since renovate's dependency tree does not belong in the install.
-      - name: Validate Renovate config
-        if: matrix.node == 24
-        run: npx --yes --package renovate renovate-config-validator
-
-      - name: Test + coverage gate
-        run: pnpm test:coverage
-
-      - name: Build
-        run: pnpm build
-
-      # What npm would publish: exports resolve, types resolve, nothing missing.
       - name: Check package
         run: pnpm check:package
-
-  secrets:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
-      - name: Scan for committed secrets
-        uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  codeql:
-    runs-on: ubuntu-latest
-    permissions: { security-events: write, contents: read }
-    steps:
-      - uses: actions/checkout@v7
-      - uses: github/codeql-action/init@v4
-        with: { languages: javascript-typescript }
-      - uses: github/codeql-action/analyze@v4
