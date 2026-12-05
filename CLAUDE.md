@@ -69,3 +69,31 @@ Classes hold dependencies; pure transformations are functions.
   the version number come from commit subjects.
 - PRs open with `## Why`.
 - English throughout.
+
+## Conventions
+
+Read by the `sdlc` plugin's skills
+([pedronastasi/dev-standards](https://github.com/pedronastasi/dev-standards)).
+Keep the keys exactly as written; change only the values. A value of `none`
+means the repository does not have that thing.
+
+| Key               | Value                                                                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Specs             | `specs/`                                                                                                                                  |
+| Constitution      | `specs/000-constitution.md`                                                                                                               |
+| ADRs              | `docs/adr/`                                                                                                                               |
+| ADR index         | `docs/adr/README.md`                                                                                                                      |
+| Tests             | `test/` (Vitest)                                                                                                                          |
+| Spec citation     | header comment `specs/NNN-slug.md § Verification`; `(specs/NNN Vn)` in name                                                               |
+| Bootstrap         | `pnpm install --frozen-lockfile`                                                                                                          |
+| Checks (CI order) | `pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage && pnpm build && pnpm check:package`                              |
+| Checks env        | none                                                                                                                                      |
+| Build             | `pnpm build`                                                                                                                              |
+| Private data      | Data from a real ManyChat account: subscribers' names, phone numbers, email addresses, custom field values, page and flow ids; API tokens |
+| Leak words        | Ask the user for the real names, page ids and phone numbers to search for; none are stored on disk                                        |
+| Language          | English for everything in the repository (C6); the library has no user-facing copy                                                        |
+| Worktrees         | `.claude/worktrees/`                                                                                                                      |
+| Merge style       | squash: the PR title becomes the commit subject release-please reads                                                                      |
+| Example spec      | none yet                                                                                                                                  |
+| Example ADR       | `docs/adr/0004-no-automatic-retries.md`                                                                                                   |
+| Example PR        | none yet                                                                                                                                  |

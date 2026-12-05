@@ -20,6 +20,7 @@ they disagree with. Say what was rejected and why, if anything was.
 | `pnpm test:coverage`                               |        |
 | `pnpm typecheck && pnpm lint && pnpm format:check` |        |
 | `pnpm build && pnpm check:package`                 |        |
+| spec-index `--check`                               |        |
 
 ## Risk
 
