@@ -2,6 +2,13 @@ name: Release
 
 on:
   push: { branches: [main] }
+  # Publishes a release already tagged, when its publish failed: a rerun of
+  # the push finds the release made and skips publishing.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, such as manychat-sdk-v0.2.0
+        required: true
 
 # Separate from ci.yml on purpose: ci.yml runs on pull requests from forks and
 # keeps `contents: read`. Merging the two would hand it write access.
@@ -10,13 +17,17 @@ permissions: {}
 jobs:
   # Opens and updates the release PR; on merge, tags and writes CHANGELOG.md.
   release:
-    if: github.repository == 'pedronastasi/manychat-sdk'
+    if: github.repository == 'pedronastasi/manychat-sdk' && github.event_name == 'push'
     uses: pedronastasi/dev-standards/.github/workflows/release-please.yml@main
     permissions: { contents: write, pull-requests: write }
 
   publish:
     needs: release
-    if: needs.release.outputs.release_created == 'true'
+    if: >-
+      !cancelled() && github.repository == 'pedronastasi/manychat-sdk' &&
+      (needs.release.outputs.release_created == 'true' ||
+      (github.event_name == 'workflow_dispatch' &&
+      startsWith(inputs.tag, 'manychat-sdk-v')))
     runs-on: ubuntu-latest
     # The environment npm's trusted publisher is pinned to, so only this job
     # can mint a publish token.
@@ -26,6 +37,7 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
+        with: { ref: "${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}" }
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
