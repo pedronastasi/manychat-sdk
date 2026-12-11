@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/pedronastasi/manychat-sdk/compare/manychat-sdk-v0.2.0...manychat-sdk-v0.2.1) (2026-12-11)
+
+
+### Dependencies
+
+* **deps:** update pnpm to v12.28.0 ([#21](https://github.com/pedronastasi/manychat-sdk/issues/21)) ([7184d82](https://github.com/pedronastasi/manychat-sdk/commit/7184d8214f030ad4d1f18a452cb2f1259836c03d))
+
 ## [0.2.0](https://github.com/pedronastasi/manychat-sdk/compare/manychat-sdk-v0.1.1...manychat-sdk-v0.2.0) (2026-12-11)
 
 

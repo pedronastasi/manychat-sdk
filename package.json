@@ -1,6 +1,6 @@
 {
   "name": "manychat-sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Unofficial, fully typed TypeScript client for the ManyChat API.",
   "keywords": [
     "manychat",
