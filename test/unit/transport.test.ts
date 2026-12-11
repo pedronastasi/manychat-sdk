@@ -166,6 +166,18 @@ describe('ManyChat errors', () => {
     });
   });
 
+  it('can be built without fields, naming none', () => {
+    const error = new ManyChatApiError({
+      endpoint: '/fb/page/getTags',
+      status: 400,
+      message: 'Validation error',
+      code: undefined,
+      details: [],
+    });
+
+    expect(error.fields).toEqual([]);
+  });
+
   it('keep what they can when details are malformed', async () => {
     const fake = new FakeFetch().replyJson(
       { status: 'error', message: 'Odd', details: { messages: 'not a list' } },

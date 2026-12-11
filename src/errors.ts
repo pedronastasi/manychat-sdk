@@ -19,7 +19,8 @@ export interface ManyChatApiErrorInit {
   message: string;
   code: number | undefined;
   details: readonly string[];
-  fields: readonly string[];
+  /** Defaults to none, so code that builds this error keeps compiling. */
+  fields?: readonly string[];
 }
 
 /** ManyChat answered, and the answer was an error. */
@@ -48,7 +49,7 @@ export class ManyChatApiError extends ManyChatError {
     this.status = init.status;
     this.code = init.code;
     this.details = init.details;
-    this.fields = init.fields;
+    this.fields = init.fields ?? [];
   }
 }
 
