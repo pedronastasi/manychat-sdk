@@ -370,8 +370,11 @@ describe('every endpoint in the ManyChat Page API', () => {
 });
 
 describe('subscriber.findBySystemField', () => {
-  it('resolves to null when ManyChat finds nobody', async () => {
-    const fake = new FakeFetch().replyJson({ status: 'success', data: null });
+  it.each([
+    ['null', null],
+    ['an empty list', []],
+  ])('resolves to null when ManyChat finds nobody and answers %s', async (_label, data) => {
+    const fake = new FakeFetch().replyJson({ status: 'success', data });
 
     await expect(
       clientFor(fake).subscriber.findBySystemField({ phone: '+10000000009' }),
