@@ -37,13 +37,15 @@ export interface TagByNameParams {
 export interface SetCustomFieldParams {
   subscriber_id: SubscriberId;
   field_id: number;
-  field_value: FieldValue;
+  /** `null` clears the field. */
+  field_value: FieldValue | null;
 }
 
 export interface SetCustomFieldByNameParams {
   subscriber_id: SubscriberId;
   field_name: string;
-  field_value: FieldValue;
+  /** `null` clears the field. */
+  field_value: FieldValue | null;
 }
 
 export interface SetCustomFieldsParams {

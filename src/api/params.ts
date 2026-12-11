@@ -13,4 +13,5 @@ export type UserRef = string | number;
 export type FieldRef =
   { field_id: number; field_name?: never } | { field_name: string; field_id?: never };
 
-export type FieldAssignment = FieldRef & { field_value: FieldValue };
+/** `null` clears a subscriber's field. */
+export type FieldAssignment = FieldRef & { field_value: FieldValue | null };

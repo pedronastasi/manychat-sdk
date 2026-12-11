@@ -242,13 +242,19 @@ const ENDPOINTS: Record<string, Endpoint> = {
     call: client =>
       client.subscriber.setCustomFields({
         subscriber_id: SUBSCRIBER.id,
-        fields: [{ field_name: 'demo_shift', field_value: 'morning' }],
+        fields: [
+          { field_name: 'demo_shift', field_value: 'morning' },
+          { field_id: 22, field_value: null },
+        ],
       }),
     method: 'POST',
     path: '/fb/subscriber/setCustomFields',
     sent: {
       subscriber_id: SUBSCRIBER.id,
-      fields: [{ field_name: 'demo_shift', field_value: 'morning' }],
+      fields: [
+        { field_name: 'demo_shift', field_value: 'morning' },
+        { field_id: 22, field_value: null },
+      ],
     },
   },
   'subscriber.setCustomFieldByName': {
