@@ -120,7 +120,7 @@ try {
   await manychat.sending.sendFlow({ subscriber_id, flow_ns });
 } catch (error) {
   if (error instanceof ManyChatApiError) {
-    console.error(error.status, error.code, error.message, error.details);
+    console.error(error.status, error.code, error.message, error.details, error.fields);
   } else if (error instanceof ManyChatConnectionError) {
     console.error(error.reason); // 'timeout' | 'aborted' | 'network'
   }

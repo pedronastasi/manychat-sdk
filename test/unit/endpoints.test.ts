@@ -242,13 +242,19 @@ const ENDPOINTS: Record<string, Endpoint> = {
     call: client =>
       client.subscriber.setCustomFields({
         subscriber_id: SUBSCRIBER.id,
-        fields: [{ field_name: 'demo_shift', field_value: 'morning' }],
+        fields: [
+          { field_name: 'demo_shift', field_value: 'morning' },
+          { field_id: 22, field_value: null },
+        ],
       }),
     method: 'POST',
     path: '/fb/subscriber/setCustomFields',
     sent: {
       subscriber_id: SUBSCRIBER.id,
-      fields: [{ field_name: 'demo_shift', field_value: 'morning' }],
+      fields: [
+        { field_name: 'demo_shift', field_value: 'morning' },
+        { field_id: 22, field_value: null },
+      ],
     },
   },
   'subscriber.setCustomFieldByName': {
@@ -364,8 +370,11 @@ describe('every endpoint in the ManyChat Page API', () => {
 });
 
 describe('subscriber.findBySystemField', () => {
-  it('resolves to null when ManyChat finds nobody', async () => {
-    const fake = new FakeFetch().replyJson({ status: 'success', data: null });
+  it.each([
+    ['null', null],
+    ['an empty list', []],
+  ])('resolves to null when ManyChat finds nobody and answers %s', async (_label, data) => {
+    const fake = new FakeFetch().replyJson({ status: 'success', data });
 
     await expect(
       clientFor(fake).subscriber.findBySystemField({ phone: '+10000000009' }),

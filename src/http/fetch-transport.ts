@@ -124,12 +124,14 @@ function apiError(
   body: z.infer<typeof ErrorBody> | undefined,
   text: string,
 ): ManyChatApiError {
+  const messages = body?.details?.messages ?? [];
   const fallback = text.trim().slice(0, ERROR_TEXT_LIMIT) || response.statusText || 'no message';
   return new ManyChatApiError({
     endpoint,
     status: response.status,
     message: body?.message ?? fallback,
     code: body?.code,
-    details: body?.details?.messages?.map(entry => entry.message) ?? [],
+    details: messages.map(entry => entry.message),
+    fields: [...new Set(messages.flatMap(entry => (entry.field === null ? [] : [entry.field])))],
   });
 }

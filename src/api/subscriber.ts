@@ -37,13 +37,15 @@ export interface TagByNameParams {
 export interface SetCustomFieldParams {
   subscriber_id: SubscriberId;
   field_id: number;
-  field_value: FieldValue;
+  /** `null` clears the field. */
+  field_value: FieldValue | null;
 }
 
 export interface SetCustomFieldByNameParams {
   subscriber_id: SubscriberId;
   field_name: string;
-  field_value: FieldValue;
+  /** `null` clears the field. */
+  field_value: FieldValue | null;
 }
 
 export interface SetCustomFieldsParams {
@@ -127,7 +129,10 @@ export class SubscriberApi {
     });
   }
 
-  /** Resolves to `null` when no subscriber has that email or phone. */
+  /**
+   * Resolves to `null` when no subscriber has that email or phone. ManyChat
+   * answers that with `null` or with an empty list.
+   */
   findBySystemField(
     params: FindBySystemFieldParams,
     options?: RequestOptions,
@@ -136,7 +141,10 @@ export class SubscriberApi {
       method: 'GET',
       path: '/fb/subscriber/findBySystemField',
       params,
-      data: Subscriber.nullish().transform(found => found ?? null),
+      data: z
+        .union([Subscriber, z.array(z.never()).length(0)])
+        .nullish()
+        .transform(found => (found === undefined || Array.isArray(found) ? null : found)),
       options,
     });
   }
