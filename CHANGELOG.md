@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/pedronastasi/manychat-sdk/compare/manychat-sdk-v0.1.1...manychat-sdk-v0.2.0) (2026-12-11)
+
+
+### Features
+
+* read keyed error details, clear fields with null, read [] as nobody found ([#25](https://github.com/pedronastasi/manychat-sdk/issues/25)) ([9adf441](https://github.com/pedronastasi/manychat-sdk/commit/9adf441ccc204443b07abec3c220cef813231c9a))
+
 ## [0.1.1](https://github.com/pedronastasi/manychat-sdk/compare/manychat-sdk-v0.1.0...manychat-sdk-v0.1.1) (2026-12-01)
 
 
