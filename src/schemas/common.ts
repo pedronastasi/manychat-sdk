@@ -34,16 +34,35 @@ export const NoData = z
   .optional()
   .transform((): undefined => undefined);
 
+/** One of ManyChat's per-item error messages, and the field it names, if any. */
+export interface ErrorDetail {
+  field: string | null;
+  message: string;
+}
+
+const ListedMessages = z
+  .array(z.looseObject({ message: z.string() }))
+  .transform(entries => entries.map(({ message }): ErrorDetail => ({ field: null, message })));
+
+/** `createSubscriber` and other validations key their messages by field. */
+const KeyedMessages = z
+  .record(z.string(), z.looseObject({ message: z.union([z.string(), z.array(z.string())]) }))
+  .transform(byField =>
+    Object.entries(byField).flatMap(([field, { message }]) =>
+      (Array.isArray(message) ? message : [message]).map((text): ErrorDetail => ({
+        field,
+        message: text,
+      })),
+    ),
+  );
+
 export const ErrorBody = z.looseObject({
   status: z.literal('error'),
   message: z.string().optional(),
   code: z.number().optional(),
   details: z
     .looseObject({
-      messages: z
-        .array(z.looseObject({ message: z.string() }))
-        .optional()
-        .catch(undefined),
+      messages: z.union([ListedMessages, KeyedMessages]).optional().catch(undefined),
     })
     .optional()
     .catch(undefined),

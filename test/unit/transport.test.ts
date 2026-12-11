@@ -119,6 +119,53 @@ describe('ManyChat errors', () => {
     );
   });
 
+  it('read details keyed by field, naming the fields', async () => {
+    const fake = new FakeFetch().replyJson(
+      {
+        status: 'error',
+        message: 'Validation error',
+        details: {
+          messages: {
+            wa_id: { message: ['This WhatsApp ID already exists: 15550000000'] },
+            first_name: { message: 'too long' },
+          },
+        },
+      },
+      400,
+    );
+
+    const error = await clientFor(fake)
+      .subscriber.createSubscriber({ whatsapp_phone: '15550000000' })
+      .catch((caught: unknown) => caught);
+
+    expect(error).toMatchObject({
+      name: 'ManyChatApiError',
+      status: 400,
+      details: ['This WhatsApp ID already exists: 15550000000', 'too long'],
+      fields: ['wa_id', 'first_name'],
+      retryable: false,
+    });
+    expect((error as Error).message).toBe(
+      'ManyChat /fb/subscriber/createSubscriber failed with 400: Validation error',
+    );
+  });
+
+  it('name no fields when the details are a list', async () => {
+    const fake = new FakeFetch().replyJson(
+      {
+        status: 'error',
+        message: 'Validation error',
+        details: { messages: [{ message: 'Subscriber does not exist' }] },
+      },
+      400,
+    );
+
+    await expect(clientFor(fake).subscriber.getInfo({ subscriber_id: '1' })).rejects.toMatchObject({
+      details: ['Subscriber does not exist'],
+      fields: [],
+    });
+  });
+
   it('keep what they can when details are malformed', async () => {
     const fake = new FakeFetch().replyJson(
       { status: 'error', message: 'Odd', details: { messages: 'not a list' } },
@@ -128,6 +175,7 @@ describe('ManyChat errors', () => {
     await expect(clientFor(fake).page.getTags()).rejects.toMatchObject({
       message: expect.stringContaining('Odd'),
       details: [],
+      fields: [],
     });
   });
 });

@@ -19,6 +19,7 @@ export interface ManyChatApiErrorInit {
   message: string;
   code: number | undefined;
   details: readonly string[];
+  fields: readonly string[];
 }
 
 /** ManyChat answered, and the answer was an error. */
@@ -30,6 +31,12 @@ export class ManyChatApiError extends ManyChatError {
   readonly code: number | undefined;
   /** ManyChat's per-item messages, such as which field failed validation. */
   readonly details: readonly string[];
+  /**
+   * The fields ManyChat's messages are keyed by, as `createSubscriber` keys a
+   * number it already has under `wa_id` or `whatsapp_phone`. Their messages
+   * are in `details`; they may quote the value refused.
+   */
+  readonly fields: readonly string[];
 
   constructor(init: ManyChatApiErrorInit) {
     super(
@@ -41,6 +48,7 @@ export class ManyChatApiError extends ManyChatError {
     this.status = init.status;
     this.code = init.code;
     this.details = init.details;
+    this.fields = init.fields;
   }
 }
 
