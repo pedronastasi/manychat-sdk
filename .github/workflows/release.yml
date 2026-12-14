@@ -18,7 +18,7 @@ jobs:
   # Opens and updates the release PR; on merge, tags and writes CHANGELOG.md.
   release:
     if: github.repository == 'pedronastasi/manychat-sdk' && github.event_name == 'push'
-    uses: pedronastasi/dev-standards/.github/workflows/release-please.yml@main
+    uses: pedronastasi/dev-standards/.github/workflows/release-please.yml@99f62fa7e4607d96507ed9aac07356081c30fc47 # main
     permissions: { contents: write, pull-requests: write }
 
   publish:
