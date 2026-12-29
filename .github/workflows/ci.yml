@@ -19,7 +19,7 @@ jobs:
   # Renovate config, secrets, Semgrep and CodeQL:
   # https://github.com/pedronastasi/dev-standards
   standard:
-    uses: pedronastasi/dev-standards/.github/workflows/node-ci.yml@main
+    uses: pedronastasi/dev-standards/.github/workflows/node-ci.yml@b0041846699c0acd46201b7033dbc723dafb8efa # main
     permissions: { contents: read, security-events: write }
     with:
       node-versions: '[22, 24]'
