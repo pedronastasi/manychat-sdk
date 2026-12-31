@@ -9,19 +9,24 @@ name: DeepSeek Review
 on:
   pull_request:
     types: [opened, reopened, ready_for_review, synchronize]
+  # An answer to a finding, below the pull request or on a line of it.
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
 
-# A push makes a running review stale; cancel it rather than let two reviews
-# of the same PR post side by side.
+# A push makes a running review stale, so it cancels it. A comment waits for the
+# running review to end, and starts none if that one already read it.
 concurrency:
-  group: deepseek-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: deepseek-review-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
   review:
-    uses: pedronastasi/dev-standards/.github/workflows/deepseek-review.yml@8278ac31f434be825f78431602349986c9483a50 # main, 2026-12-19, dev-standards#38
-    permissions: { contents: read, pull-requests: write, checks: write }
+    uses: pedronastasi/dev-standards/.github/workflows/deepseek-review.yml@36a7ed055f8a4a6f5d84689e11c32efdf0c84c37 # v0.15.0
+    permissions: { contents: read, issues: read, pull-requests: write, checks: write }
     secrets:
       deepseek-api-key: ${{ secrets.DEEPSEEK_API_KEY }}
